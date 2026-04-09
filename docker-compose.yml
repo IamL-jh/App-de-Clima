@@ -5,8 +5,8 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: weather_backend
-    environment:
-      OPENWEATHER_API_KEY: fd30434fc3838cef1982fa72f949e98d
+    env_file:
+      - ./backend/.env
     ports:
       - "8001:8000"
     volumes:

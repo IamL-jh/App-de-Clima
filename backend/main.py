@@ -18,7 +18,9 @@ app.add_middleware(
 )
 
 # OpenWeatherMap API configuration
-OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY", "8f2c7a1c4d3e5b2f9a8c1d4e6f3a2b5c")
+OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
+if not OPENWEATHER_API_KEY:
+    raise ValueError("OPENWEATHER_API_KEY environment variable is required")
 OPENWEATHER_BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 db = Database()
